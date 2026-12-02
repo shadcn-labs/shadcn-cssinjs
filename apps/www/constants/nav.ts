@@ -18,6 +18,7 @@ export const SITE_REGISTRIES = [
   { href: "https://emailcn.run", name: "emailcn" },
   { href: "https://mcpcn.dev", name: "mcpcn" },
   { href: "https://pdfcn.dev", name: "pdfcn" },
+  { href: "https://inspectcn.arhamkhnz.com", name: "inspectcn" },
   { href: "https://shadercn.run", name: "shadercn" },
   { href: "https://editorcn.vercel.app", name: "editorcn" },
   { href: "https://mdxcn.dev", name: "mdxcn" },
@@ -25,6 +26,7 @@ export const SITE_REGISTRIES = [
   { href: "https://www.shadcn-form.com", name: "form-builder" },
   { href: "https://sensory-ui.com", name: "sensory-ui" },
   { href: "https://pinui.xyz", name: "pin-ui" },
+  { href: "https://www.evilbuttons.com", name: "evil-buttons" },
 ] as const satisfies readonly SiteNavLink[];
 
 export const SITE_TEMPLATES = [

@@ -17,7 +17,7 @@ export default function IndexPage() {
       <PageTransition>
         <section className="container-wrapper md:**:[.container]:pb-8 lg:**:[.container]:pb-12">
           <div className="container flex flex-col items-center gap-4 py-8 text-center md:py-16 lg:py-20">
-            <h1 className="from-foreground via-foreground to-foreground/65 bg-linear-to-b bg-clip-text text-transparent leading-tighter text-3xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter max-w-4xl">
+            <h1 className="from-foreground via-foreground via-[calc(50%_-_0.075em)] to-foreground/65 to-[calc(100%_-_0.15em)] bg-linear-to-b bg-clip-text pb-[0.15em] -mb-[0.15em] text-transparent leading-tighter text-3xl font-semibold tracking-tight text-balance lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter max-w-4xl">
               The Foundation for your Design System
             </h1>
 
