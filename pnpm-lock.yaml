@@ -40,6 +40,9 @@ importers:
 
   apps/www:
     dependencies:
+      '@babel/core':
+        specifier: 7.29.6
+        version: 7.29.6
       '@base-ui/react':
         specifier: ^1.5.0
         version: 1.5.0(@date-fns/tz@1.5.0)(@types/react@19.2.14)(date-fns@4.4.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
