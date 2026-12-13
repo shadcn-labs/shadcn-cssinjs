@@ -18,66 +18,72 @@ export interface ColorPalette {
   colors: ColorItem[];
 }
 
-export const getColorFormat = (color: Color) => ({
-  className: `bg-${color.name}-100`,
-  hex: color.hex,
-  hsl: color.hsl,
-  oklch: color.oklch,
-  rgb: color.rgb,
-  var: `--color-${color.name}-${color.scale}`,
-});
+const toLinear = (value: number): number => {
+  const channel = value / 255;
 
-export type ColorFormat = keyof ReturnType<typeof getColorFormat>;
-
-const toLinear = (number: number): number => {
-  const base = number / 255;
-  return base <= 0.040_45 ? base / 12.92 : ((base + 0.055) / 1.055) ** 2.4;
+  return channel <= 0.040_45
+    ? channel / 12.92
+    : ((channel + 0.055) / 1.055) ** 2.4;
 };
 
-const getForegroundFromBackground = (rgb: string) => {
-  const [r, g, b] = rgb.split(" ").map(Number);
+export const getForegroundFromBackground = (rgb: string): string => {
+  const values = rgb
+    .match(/[\d.]+/g)
+    ?.slice(0, 3)
+    .map(Number);
 
+  if (!values || values.length !== 3) {
+    return "#000";
+  }
+
+  const [r, g, b] = values;
   const luminance =
     0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
 
   return luminance > 0.179 ? "#000" : "#fff";
 };
 
-export const getColors = (): ColorPalette[] => {
-  const tailwindColors = Object.entries(colors)
+export const getColors = (): ColorPalette[] =>
+  Object.entries(colors)
     .map(([name, color]) => {
       if (!Array.isArray(color)) {
         return null;
       }
 
       return {
-        colors: color.map((c) => {
-          const rgb = c.rgb.replace(/^rgb\((\d+),(\d+),(\d+)\)$/, "$1 $2 $3");
+        colors: color.map((item) => {
+          const rgb = item.rgb
+            .replace(/^rgb\((.*)\)$/, "$1")
+            .replaceAll(",", " ");
+
+          const hsl = item.hsl
+            .replace(/^hsl\((.*)\)$/, "$1")
+            .replaceAll(",", " ");
 
           return {
-            ...c,
-            className: `${name}-${c.scale}`,
+            ...item,
+            className: `bg-${name}-${item.scale}`,
             foreground: getForegroundFromBackground(rgb),
-            hsl: c.hsl.replace(
-              /^hsl\(([\d.]+),([\d.]+%),([\d.]+%)\)$/,
-              "$1 $2 $3"
-            ),
-            id: `${name}-${c.scale}`,
+            hsl,
+            id: `${name}-${item.scale}`,
             name,
-            oklch: `oklch(${c.oklch.replace(
-              /^oklch\(([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\)$/,
-              "$1 $2 $3"
-            )})`,
             rgb,
-            var: `--color-${name}-${c.scale}`,
+            var: `--color-${name}-${item.scale}`,
           };
         }),
         name,
       };
     })
-    .filter((item): item is ColorPalette => item !== null);
-
-  return tailwindColors;
-};
+    .filter((palette): palette is ColorPalette => palette !== null);
 
 export type Color = ReturnType<typeof getColors>[number]["colors"][number];
+
+export const getColorFormat = (color: Color) => ({
+  className: color.className,
+  hex: color.hex,
+  hsl: `hsl(${color.hsl})`,
+  rgb: `rgb(${color.rgb})`,
+  var: `var(${color.var})`,
+});
+
+export type ColorFormat = keyof ReturnType<typeof getColorFormat>;
