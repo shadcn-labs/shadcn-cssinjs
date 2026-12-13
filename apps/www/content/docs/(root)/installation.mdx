@@ -60,7 +60,11 @@ options must match `.babelrc` so the class-name hashes line up.
 const config = {
   plugins: {
     "@stylexjs/postcss-plugin": {
-      include: ["app/**/*.{js,jsx,ts,tsx}", "components/**/*.{js,jsx,ts,tsx}"],
+      include: [
+        "app/**/*.{js,jsx,ts,tsx}",
+        "components/**/*.{js,jsx,ts,tsx}",
+        "lib/**/*.{js,jsx,ts,tsx}",
+      ],
       useCSSLayers: true,
       styleResolution: "property-specificity",
       runtimeInjection: false,

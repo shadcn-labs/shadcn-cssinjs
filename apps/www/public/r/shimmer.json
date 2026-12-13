@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer",
+  "title": "Shimmer",
+  "description": "A StyleX utility for animating a highlight across text.",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/stylex/lib/shimmer.stylex.ts",
+      "content": "import * as stylex from \"@stylexjs/stylex\";\n\nimport { shimmerBase } from \"./shimmer.css\";\n\nconst variants = stylex.create({\n  angle: (degrees: number) => ({\n    \"--shimmer-angle\": `${degrees}deg`,\n  }),\n  color: (value: string) => ({\n    \"--shimmer-color\": value,\n  }),\n  colorWithOpacity: (value: string, percent: number) => ({\n    \"--shimmer-color\": `color-mix(in oklch, ${value} ${percent}%, transparent)`,\n  }),\n  duration: (milliseconds: number) => ({\n    \"--shimmer-duration\": `${milliseconds}ms`,\n  }),\n  none: {\n    \"--shimmer-animation\": \"none\",\n    \"--shimmer-image\": \"none\",\n    \"--shimmer-text-fill\": \"currentColor\",\n  },\n  once: {\n    \"--shimmer-iterations\": \"1\",\n  },\n  reverse: {\n    \"--shimmer-direction\": \"reverse\",\n    \"--shimmer-direction-rtl\": \"normal\",\n  },\n  spread: (value: string) => ({\n    \"--shimmer-spread\": value,\n  }),\n  spreadSteps: (steps: number) => ({\n    \"--shimmer-spread\": `calc(var(--spacing, 0.25rem) * ${steps})`,\n  }),\n});\n\nexport const shimmer = { base: shimmerBase.text, ...variants };\n",
+      "type": "registry:lib",
+      "target": "lib/shimmer.stylex.ts"
+    },
+    {
+      "path": "registry/bases/stylex/lib/shimmer.css.ts",
+      "content": "import * as stylex from \"@stylexjs/stylex\";\n\nconst sweep = stylex.keyframes({\n  from: { backgroundPosition: \"100% 0\" },\n  to: { backgroundPosition: \"0 0\" },\n});\n\nconst supportsShimmer =\n  \"@supports ((background-clip: text) or (-webkit-background-clip: text)) and (color: color-mix(in oklch, red, transparent)) and (color: oklch(from red l c h))\";\n\nconst spread = \"var(--shimmer-spread, calc(3ch + 40px))\";\nconst highlight = \"var(--shimmer-color, var(--shimmer-default-color))\";\nconst edge = `color-mix(in oklch, ${highlight}, currentColor)`;\nconst gradient = `linear-gradient(\n  calc(90deg + var(--shimmer-angle, 20deg)),\n  currentColor calc(50% - ${spread}),\n  ${edge} calc(50% - ${spread} / 2),\n  ${highlight} 50%,\n  ${edge} calc(50% + ${spread} / 2),\n  currentColor calc(50% + ${spread})\n)`;\n\nexport const shimmerBase = stylex.create({\n  text: {\n    \"--shimmer-default-color\": {\n      \":is(.dark, .dark *)\":\n        \"oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))\",\n      default: \"oklch(from currentColor l c h / calc(alpha * 0.2))\",\n    },\n    \"@media (prefers-reduced-motion: no-preference)\": {\n      [supportsShimmer]: {\n        WebkitBackgroundClip: \"text\",\n        WebkitTextFillColor: \"var(--shimmer-text-fill, transparent)\",\n        animationDuration: \"var(--shimmer-duration, 2s)\",\n        animationIterationCount: \"var(--shimmer-iterations, infinite)\",\n        animationName: `var(--shimmer-animation, ${sweep})`,\n        animationTimingFunction: \"linear\",\n        backgroundClip: \"text\",\n        backgroundImage: `var(--shimmer-image, ${gradient})`,\n        backgroundPosition: \"0 0\",\n        backgroundRepeat: \"no-repeat\",\n        backgroundSize: `calc(200% + ${spread} * 2) 100%`,\n      },\n    },\n    animationDirection: {\n      \":dir(rtl)\": \"var(--shimmer-direction-rtl, reverse)\",\n      default: \"var(--shimmer-direction, normal)\",\n    },\n  },\n});\n",
+      "type": "registry:lib",
+      "target": "lib/shimmer.css.ts"
+    }
+  ],
+  "type": "registry:lib"
+}
