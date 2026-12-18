@@ -5,9 +5,9 @@ export interface SiteNavLink {
 }
 
 export const SITE_LATEST = {
-  description: "Beautiful transitions, made simple",
-  href: "https://transition-kit.space",
-  name: "transition-kit",
+  description: "shadcn/ui port for Effect UI",
+  href: "https://shadcn-effect.com",
+  name: "shadcn-effect",
 } as const satisfies SiteNavLink;
 
 export const SITE_REGISTRIES = [
@@ -26,7 +26,7 @@ export const SITE_REGISTRIES = [
   { href: "https://www.shadcn-form.com", name: "form-builder" },
   { href: "https://sensory-ui.com", name: "sensory-ui" },
   { href: "https://pinui.xyz", name: "pin-ui" },
-  { href: "https://www.evilbuttons.com", name: "evil-buttons" },
+  { href: "https://transition-kit.space", name: "transition-kit" },
 ] as const satisfies readonly SiteNavLink[];
 
 export const SITE_TEMPLATES = [
