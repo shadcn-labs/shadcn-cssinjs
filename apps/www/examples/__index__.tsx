@@ -3022,6 +3022,12 @@ export const ExamplesIndex = {
         ) || "sheet-side";
       return { default: mod.default || mod[exportName] };
     }),
+    "shimmer-color": React.lazy(() => import("./stylex/shimmer-color")),
+    "shimmer-duration": React.lazy(() => import("./stylex/shimmer-duration")),
+    "shimmer-example": React.lazy(() => import("./stylex/shimmer-example")),
+    "shimmer-marker": React.lazy(() => import("./stylex/shimmer-marker")),
+    "shimmer-once": React.lazy(() => import("./stylex/shimmer-once")),
+    "shimmer-spread": React.lazy(() => import("./stylex/shimmer-spread")),
     "sidebar-demo": React.lazy(async () => {
       const mod = await import("./stylex/sidebar-demo");
       const exportName =

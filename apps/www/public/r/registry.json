@@ -32,6 +32,25 @@
       ]
     },
     {
+      "name": "shimmer",
+      "type": "registry:lib",
+      "title": "Shimmer",
+      "description": "A StyleX utility for animating a highlight across text.",
+      "dependencies": ["@stylexjs/stylex"],
+      "files": [
+        {
+          "path": "registry/bases/stylex/lib/shimmer.stylex.ts",
+          "type": "registry:lib",
+          "target": "lib/shimmer.stylex.ts"
+        },
+        {
+          "path": "registry/bases/stylex/lib/shimmer.css.ts",
+          "type": "registry:lib",
+          "target": "lib/shimmer.css.ts"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

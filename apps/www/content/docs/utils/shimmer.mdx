@@ -1,0 +1,101 @@
+---
+title: Shimmer
+description: Animate a highlight across text with StyleX and CSS.
+---
+
+<ComponentPreview name="shimmer-example" />
+
+## Installation
+
+Make sure the StyleX PostCSS plugin scans your `lib` directory. See the [installation guide](/docs/installation) for the `include` setting.
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://shadcn-cssinjs.com/r/shimmer.json
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+Copy both files into the same `lib` directory.
+
+<ComponentSource
+  src="registry/bases/stylex/lib/shimmer.css.ts"
+  title="lib/shimmer.css.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/stylex/lib/shimmer.stylex.ts"
+  title="lib/shimmer.stylex.ts"
+/>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+Apply `shimmer.base` to an element that contains text. The gradient uses the element's `currentColor` to derive its default highlight, so it follows the text color and theme.
+
+```tsx
+import * as stylex from "@stylexjs/stylex";
+
+import { shimmer } from "@/lib/shimmer.stylex";
+
+export function LoadingLabel() {
+  return <span {...stylex.props(shimmer.base)}>Generating response…</span>;
+}
+```
+
+Place the style on the label when pairing it with a [Spinner](/docs/components/spinner) or another status indicator.
+
+<ComponentPreview name="shimmer-marker" />
+
+## Color
+
+Use `shimmer.color(value)` with any CSS color, including a theme variable. Use `shimmer.colorWithOpacity(value, percent)` to mix that color with transparency.
+
+<ComponentPreview name="shimmer-color" />
+
+## Duration
+
+`shimmer.duration(milliseconds)` controls how long a sweep takes. The default is 2000 ms.
+
+<ComponentPreview name="shimmer-duration" />
+
+## Spread and angle
+
+`shimmer.spread(value)` accepts a CSS length or percentage. `shimmer.spreadSteps(steps)` multiplies the spacing token by the given number. The default spread is `calc(3ch + 40px)`.
+
+`shimmer.angle(degrees)` tilts the highlight relative to the sweep axis. The default is `20` degrees.
+
+<ComponentPreview name="shimmer-spread" />
+
+## Direction
+
+The sweep follows the element's reading direction. Use `shimmer.reverse` to flip it in either LTR or RTL.
+
+```tsx
+<span dir="rtl" lang="ar" {...stylex.props(shimmer.base, shimmer.reverse)}>
+  جارٍ إنشاء الرد…
+</span>
+```
+
+## Play once or disable
+
+The animation loops by default. Use `shimmer.once` for one sweep and `shimmer.none` to restore plain text. Open the example below to play it, then close and reopen it to replay.
+
+<ComponentPreview name="shimmer-once" />
+
+## Accessibility
+
+Shimmer uses CSS keyframes and respects `prefers-reduced-motion`. The text uses its ordinary color when reduced motion is enabled or the browser lacks the required gradient and text-clipping support. Pair the effect with a readable label for loading or status messages.
